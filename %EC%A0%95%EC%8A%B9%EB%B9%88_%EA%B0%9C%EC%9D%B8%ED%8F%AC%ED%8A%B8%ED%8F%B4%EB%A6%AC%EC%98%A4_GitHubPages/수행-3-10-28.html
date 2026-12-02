@@ -1,0 +1,826 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>수행 3 ( 10 / 28 ) | 정승빈 포트폴리오</title><link rel="stylesheet" href="assets/site.css"><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body class="detail"><header class="topbar"><a class="brand" href="index.html">SB<span>.</span></a><nav><a href="index.html#projects">프로젝트</a><a href="index.html#archive">활동 아카이브</a></nav><a class="back" href="index.html">← 전체 포트폴리오</a></header><main class="detail-wrap"><div class="detail-meta"><a href="index.html">HOME</a><span>/</span><span>ARCHIVE</span></div><h1 class="detail-heading">수행 3 ( 10 / 28 )</h1><article class="page sans" id="407a3309-e808-807e-9acb-ef45c609e8b6"><header><h1 class="page-title" dir="auto"> 수행 3 ( 10 / 28 )</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><figure dir="ltr" id="407a3309-e808-80cd-b231-dd2f4bdb1c61"><div class="source"><a href="https://verdant-maamoul-bd8a33.netlify.app/">https://verdant-maamoul-bd8a33.netlify.app/</a></div></figure><h2 class="" dir="auto" id="407a3309-e808-80aa-9e43-cc87bd1ef100">1. 문제 정의</h2><ul class="bulleted-list" dir="auto" id="407a3309-e808-8017-a42e-f744654d012c"><li style="list-style-type:disc">학교 급식 후 발생하는 잔반 문제를 해결하기로 했다.  잔반은 음식물과 자원의 낭비로 이어지고, 학생들이 자신이 얼마나 많은 음식을 남기는지 쉽게 인식하지 못한다는 문제도 있다. 그래서 AI가 급식판 사진을 분석하여 잔반 상태를 판단, 마이크로비트의 LED 표정으로 결과를 알려 주면서 학생들이 스스로 또는 서로의 잔반량을 인식하고 음식물 쓰레기를 줄이는 데 도움이 될 것이라고 생각하여서 이 주제를 선정하게되었다.</li></ul><p class="" dir="auto" id="407a3309-e808-80ea-a430-c7bf684590b7">
+</p><h2 class="" dir="auto" id="407a3309-e808-808b-a981-f17ff3065004">2. 아이디어 선정 과정</h2><p class="" dir="auto" id="407a3309-e808-80d2-b989-e49585bff1a3">아이디어 선정 과정에서 등장했던 아이디어에는 어떤 것들이 있었고, 어떤 과정을 거쳐 최종 아이디어를 선정하였나요?</p><ul class="bulleted-list" dir="auto" id="407a3309-e808-8091-b8d5-fdb281ae8642"><li style="list-style-type:disc">처음 제안했던 다양한 아이디어들을 구체적으로 설명하세요.</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-8044-b0b7-e528280c0c81"><li style="list-style-type:disc">PMI 기법을 활용하여 각 아이디어의 장점(Plus), 단점(Minus), 흥미로운 점(Interesting)을 분석하세요.</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-8076-a322-f339b9b16ad5"><li style="list-style-type:disc">여러 아이디어 중 최종 아이디어를 선정한 이유를 작성하세요.</li></ul><p class="" dir="auto" id="407a3309-e808-809e-ae19-ee36ac802c99">※ 아이디어 탐색 과정과 PMI 분석 결과는 캔바 화이트보드에 정리합니다.</p><p class="" dir="auto" id="407a3309-e808-8049-91ed-eaaa9e37ee2c">
+</p><p class="" dir="auto" id="407a3309-e808-8066-a41f-c8b5ddc99dee">
+</p><h2 class="" dir="auto" id="407a3309-e808-8062-8f11-c1ebf3ba6745">3. 프로젝트 주요 요구사항 및 설계</h2><p class="" dir="auto" id="407a3309-e808-806c-8041-d29bcf9859e2">프로젝트의 주요 요구사항을 어떻게 기획하였나요?</p><ul class="bulleted-list" dir="auto" id="407a3309-e808-80e4-b222-d2479daed96c"><li style="list-style-type:disc">프로젝트의 주요 기능은 무엇인가요?</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-802f-a8de-cb52107c718f"><li style="list-style-type:disc">AI는 무엇을 인식하거나 판단하나요?</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-80e2-a5f4-e8fd65770f10"><li style="list-style-type:disc">웹앱은 어떤 정보를 입력받고 어떤 결과를 보여주나요?</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-80bd-8ab9-dfab62c53556"><li style="list-style-type:disc">마이크로비트는 어떤 명령을 전달받아 어떻게 작동하나요?</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-803a-a48e-deab6079c6f6"><li style="list-style-type:disc">사용자가 편리하게 이용할 수 있도록 고려한 사항은 무엇인가요?</li></ul><p class="" dir="auto" id="407a3309-e808-80e3-8660-e852cfe9e180">※ 웹앱과 마이크로비트 사이의 데이터 전달 과정도 설명하세요.</p><h2 class="" dir="auto" id="407a3309-e808-80d6-9541-fc938ba43466">3-1. 완성된 프로젝트 소개</h2><p class="" dir="auto" id="407a3309-e808-8040-bde5-f4e7ee32223c">완성된 프로젝트는 어떤 프로그램 또는 장치인가요?</p><ul class="bulleted-list" dir="auto" id="407a3309-e808-806e-872f-d8b1d5e494fe"><li style="list-style-type:disc">프로젝트 이름 및 주요 기능을 설명하세요.</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-8063-898a-d06c3b046321"><li style="list-style-type:disc">실제 사용 방법을 설명하세요.</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-8082-85e3-e40a9d2fc1b4"><li style="list-style-type:disc">AI 모델, 웹앱, 마이크로비트가 어떻게 연결되어 작동하는지 설명하세요.</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-8057-9dab-cdbf450f9390"><li style="list-style-type:disc">주요 실행 화면 및 작동 결과를 캡처하여 첨부하세요.</li></ul><p class="" dir="auto" id="407a3309-e808-80ef-91fb-df28a7b562ef">※ 실제 하드웨어 동작은 사진이나 시연 영상 등으로 확인할 수 있도록 합니다.</p><p class="" dir="auto" id="407a3309-e808-800a-bde4-d3df68589e71">
+</p><p class="" dir="auto" id="407a3309-e808-808f-8dce-e068c555ba9a">
+</p><h2 class="" dir="auto" id="407a3309-e808-80da-bfc1-f874616cc35e">4. 구현 과정에서 어려웠던 점과 배운 점</h2><ul class="bulleted-list" dir="auto" id="407a3309-e808-80b7-a7b1-e93b28f4fbc3"><li style="list-style-type:disc">프로젝트 제작 과정에서 어떤 어려움이나 오류가 발생하였나요?</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-80b0-8aee-f71314714854"><li style="list-style-type:disc">오류를 해결하기 위해 어떤 방법을 시도하였나요?</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-8058-bf22-c4968fe96e9d"><li style="list-style-type:disc">AI가 생성한 코드에서 직접 수정하거나 개선한 부분이 있나요?</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-80f5-984c-c121857efecf"><li style="list-style-type:disc">프로젝트를 구현하면서 새롭게 알게 된 사실이나 기술은 무엇인가요?</li></ul><p class="" dir="auto" id="407a3309-e808-8070-a7f6-ea6ff5ad6623">※ 가능하다면 오류 화면, 수정한 코드, 해결 전후 결과를 함께 제시하세요.</p><p class="" dir="auto" id="407a3309-e808-801f-b2df-d24339842168">
+</p><p class="" dir="auto" id="407a3309-e808-80ea-ad7c-fe1ea7efeb0d">
+</p><p class="" dir="auto" id="407a3309-e808-8076-b0e4-fcb250e16ff6">
+</p><h2 class="" dir="auto" id="407a3309-e808-802d-9b02-f011bf107f2d">5. 완성 후 평가 및 개선</h2><p class="" dir="auto" id="407a3309-e808-80b8-bdf0-f50b503453cd">완성된 프로젝트를 직접 테스트하고 평가한 결과는 어떠했나요?</p><ul class="bulleted-list" dir="auto" id="407a3309-e808-80f7-bd88-c869fad5c73e"><li style="list-style-type:disc">처음 계획했던 주요 기능들이 정상적으로 작동하였나요?</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-80c8-bf87-cbb288da2caf"><li style="list-style-type:disc">AI 인식 및 웹앱과 마이크로비트의 연동은 정상적으로 이루어졌나요?</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-8073-9d82-d006919caace"><li style="list-style-type:disc">실제 사용했을 때 불편하거나 개선이 필요한 부분은 무엇이었나요?</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-8054-b7be-cd8570570300"><li style="list-style-type:disc">문제를 해결하기 위해 어느 정도 효과가 있었나요?</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-80c0-bd16-e1ad937f2c36"><li style="list-style-type:disc">개선한 부분이 있다면 개선 전후 결과를 비교하여 설명하세요.</li></ul><p class="" dir="auto" id="407a3309-e808-8078-b345-ca038fc5b463">※ 단순히 '잘 작동하였다'라고 작성하지 않고 실제 테스트 결과를 근거로 작성하세요.</p><p class="" dir="auto" id="407a3309-e808-8044-90ba-e487e3025ae4">
+</p><p class="" dir="auto" id="407a3309-e808-809b-b8d0-e706e0c0c890">
+</p><h2 class="" dir="auto" id="407a3309-e808-80cd-aad2-c38756a59ecd">6. 문제해결 프로젝트를 진행하면서 느낀 점</h2><p class="" dir="auto" id="407a3309-e808-803c-a47b-c55ece74230d">문제해결 프로젝트를 진행하면서 느낀 점을 구체적으로 작성하세요.</p><p class="" dir="auto" id="407a3309-e808-806a-b12b-d98b1e49088e">특히 각 과정에서 스스로 던졌던 핵심적인 질문과 그 질문을 해결한 경험을 포함하세요.</p><p class="" dir="auto" id="407a3309-e808-8074-bdf8-dfcad44e4c44">예시:</p><ul class="bulleted-list" dir="auto" id="407a3309-e808-80fe-8f9c-ec6f8de79a08"><li style="list-style-type:disc">"이 문제를 다른 방법으로 해결해 보면 어떨까?"</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-80aa-9ebd-c13b64a2f28a"><li style="list-style-type:disc">"AI가 잘못 인식하는 상황은 어떻게 해결할 수 있을까?"</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-80c2-9509-f25fa63c86ef"><li style="list-style-type:disc">"이 기능을 구현하기 위해서는 어떤 코드가 추가되어야 할까?"</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-8011-9126-f85d8972cabd"><li style="list-style-type:disc">"웹앱과 마이크로비트 사이에 데이터가 제대로 전달되고 있을까?"</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-80e5-a074-cb837005b1d7"><li style="list-style-type:disc">"실제로 사용했을 때 불편한 부분은 없을까?"</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-807d-b2b7-dcd7ebead614"><li style="list-style-type:disc">"AI가 만들어 준 코드가 내가 의도한 기능을 정확하게 구현하고 있을까?"</li></ul><p class="" dir="auto" id="407a3309-e808-8063-aa37-f199ce04c70a">
+</p><p class="" dir="auto" id="407a3309-e808-802b-a3e2-f98facf160b8">
+</p><h2 class="" dir="auto" id="407a3309-e808-8044-9f58-f6b5fd40f2c9">7. 최종 프로젝트 자료 제출</h2><p class="" dir="auto" id="407a3309-e808-80a8-a907-f16cb70c24ba">다음 자료를 정리하여 제출하세요.</p><ul class="bulleted-list" dir="auto" id="407a3309-e808-8070-b1b0-ea309f125487"><li style="list-style-type:disc">본인이 제작한 캔바 화이트보드 링크</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-801e-8a06-cda7867404c9"><li style="list-style-type:disc">최종 완성된 웹앱 배포 링크</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-80bb-8df1-dcf320ae08ca"><li style="list-style-type:disc">실제 웹앱 실행 및 마이크로비트 동작을 확인할 수 있는 사진 또는 시연 영상</li></ul><ul class="bulleted-list" dir="auto" id="407a3309-e808-8029-b0b4-c92f93af3d7c"><li style="list-style-type:disc">프로젝트의 주요 개발 과정과 결과가 정리된 자료</li></ul><p class="" dir="auto" id="407a3309-e808-80fd-a9ad-f7607dd0b853">※ 캔바 화이트보드의 공유 권한을 확인하세요.</p><p class="" dir="auto" id="407a3309-e808-80c5-9d21-ddb8a69ad724">※ 배포된 웹앱 링크도 캔바 화이트보드 안에 포함하세요.</p><p class="" dir="auto" id="407a3309-e808-80c0-ac3a-e74ec2a9e1f6">※ 최종 캔바 화이트보드를 본인의 노션 페이지에 임베드하세요.</p></div></article><footer class="detail-footer"><a href="index.html">← 포트폴리오로 돌아가기</a></footer></main><div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" aria-label="닫기">×</button><img alt="확대 이미지"></div><script src="assets/site.js"></script></body></html>

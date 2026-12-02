@@ -1,0 +1,815 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>1. 분실물찾기앱 | 정승빈 포트폴리오</title><link rel="stylesheet" href="assets/site.css"><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body class="detail"><header class="topbar"><a class="brand" href="index.html">SB<span>.</span></a><nav><a href="index.html#projects">프로젝트</a><a href="index.html#archive">활동 아카이브</a></nav><a class="back" href="index.html">← 전체 포트폴리오</a></header><main class="detail-wrap"><div class="detail-meta"><a href="index.html">HOME</a><span>/</span><span>ARCHIVE</span></div><h1 class="detail-heading">1. 분실물찾기앱</h1><article class="page sans" id="57aa3309-e808-8279-b131-812c2b376723"><header><h1 class="page-title" dir="auto">1. 분실물찾기앱</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-status"><th><span class="icon property-icon"><img class="zoomable" loading="lazy" src="https://app.notion.com/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>상태</th><td><span class="status-value"><div class="status-dot"></div>시작 전</span></td></tr></tbody></table></header><div class="page-body"><p class="" dir="auto" id="35fa3309-e808-83b0-9c60-01bb0ce378f8">샘플앱 : <a href="https://script.google.com/macros/s/AKfycbzPcqWh_js06D2HECarNE8Ubduu0ub5kSf_Sivl5r7S4jvblegAysVgB7eE3zLiWijknA/exec">https://script.google.com/macros/s/AKfycbzPcqWh_js06D2HECarNE8Ubduu0ub5kSf_Sivl5r7S4jvblegAysVgB7eE3zLiWijknA/exec</a></p><p class="" dir="auto" id="e29a3309-e808-83e0-8b04-81437236e6de">스프레드시트 : <a href="https://docs.google.com/spreadsheets/d/1uZdu9monkjhlIBMOWmBNJHT4kVfsc_SHECTu0PMewNw/edit?usp=sharing">https://docs.google.com/spreadsheets/d/1uZdu9monkjhlIBMOWmBNJHT4kVfsc_SHECTu0PMewNw/edit?usp=sharing</a></p><p class="" dir="auto" id="a25a3309-e808-8351-be9b-810ad094aa13">
+</p><aside class="block-color-gray_background callout" data-notion-callout="" data-notion-callout-background="gray_background" data-notion-callout-icon="💡" dir="ltr" id="260a3309-e808-838b-8300-8195a61e3224" style="white-space:pre-wrap;display:flex"><div style="font-size:1.5em"><span class="icon" data-emoji="💡"></span></div><div style="width:100%"><p class="" dir="auto" id="f4ca3309-e808-8234-9fea-818899301eb0">구글 Apps Script로 학생용 분실물·습득물 게시판 웹앱을 만들어줘.</p><p class="" dir="auto" id="bcfa3309-e808-8329-88ee-81ce159ce418">Google 스프레드시트를 데이터베이스로 사용하고,<br/>Code.gs와 index.html 두 파일로 구성해줘.<br/>외부 라이브러리는 사용하지 말고, 초보 교사가 그대로 복사해서 실행할 수 있도록 최대한 단순하고 안정적으로 만들어줘.</p><p class="" dir="auto" id="a11a3309-e808-8316-be11-811a0ecc4075">[기능]</p><ol class="numbered-list" dir="auto" id="a20a3309-e808-83dc-81a9-015a114e212a" start="1" type="1"><li>습득물 보기</li></ol><ol class="numbered-list" dir="auto" id="aa8a3309-e808-8233-a0a2-81ec2c5153f3" start="2" type="1"><li>분실물 보기</li></ol><ol class="numbered-list" dir="auto" id="885a3309-e808-833c-9452-01a5a1c9872d" start="3" type="1"><li>습득물 등록</li></ol><ol class="numbered-list" dir="auto" id="52fa3309-e808-83a6-9555-01c446cfc6c7" start="4" type="1"><li>분실물 등록</li></ol><p class="" dir="auto" id="7f8a3309-e808-8359-a5ab-01faa139d592">습득물 등록 항목:</p><ul class="bulleted-list" dir="auto" id="083a3309-e808-83e8-8f2c-015905edf36c"><li style="list-style-type:disc">사진(선택)</li></ul><ul class="bulleted-list" dir="auto" id="8dba3309-e808-8216-bb3c-01ace6a5e8a6"><li style="list-style-type:disc">물건명</li></ul><ul class="bulleted-list" dir="auto" id="a38a3309-e808-82d5-ac28-81d53f7cedf7"><li style="list-style-type:disc">특징</li></ul><ul class="bulleted-list" dir="auto" id="97aa3309-e808-832d-b456-81c02bd7e8d5"><li style="list-style-type:disc">보관장소</li></ul><ul class="bulleted-list" dir="auto" id="36aa3309-e808-836f-9286-814fe91cccff"><li style="list-style-type:disc">등록자</li></ul><ul class="bulleted-list" dir="auto" id="d70a3309-e808-82bf-b0d0-819599202aca"><li style="list-style-type:disc">연락처</li></ul><p class="" dir="auto" id="d40a3309-e808-829d-9456-017c2acf334a">분실물 등록 항목:</p><ul class="bulleted-list" dir="auto" id="728a3309-e808-8347-8bd8-015c83414956"><li style="list-style-type:disc">물건명</li></ul><ul class="bulleted-list" dir="auto" id="641a3309-e808-8248-b129-8160dafbef8f"><li style="list-style-type:disc">특징</li></ul><ul class="bulleted-list" dir="auto" id="8c8a3309-e808-82b4-921f-81640794560c"><li style="list-style-type:disc">분실장소</li></ul><ul class="bulleted-list" dir="auto" id="518a3309-e808-82d0-a2bd-01b949eb3e52"><li style="list-style-type:disc">분실자</li></ul><ul class="bulleted-list" dir="auto" id="255a3309-e808-829a-9274-01f22723245d"><li style="list-style-type:disc">연락처</li></ul><p class="" dir="auto" id="806a3309-e808-83af-a39b-81890113e533">목록은 최신 등록순으로 보여주고,<br/>PC와 모바일 모두 보기 좋은 카드형 디자인으로 만들어줘.</p><p class="" dir="auto" id="f61a3309-e808-828d-b2b2-8120898130aa">[setup 함수]<br/>setup() 함수를 만들어 최초 1회 실행하면 필요한 시트와 헤더를 자동으로 생성해줘.</p><p class="" dir="auto" id="28fa3309-e808-8388-881f-018442aed780">시트명: 습득물<br/>헤더:<br/>등록일시, 물건명, 특징, 보관장소, 등록자, 연락처, 사진URL</p><p class="" dir="auto" id="385a3309-e808-833d-84ea-8168e8570f9b">시트명: 분실물<br/>헤더:<br/>등록일시, 물건명, 특징, 분실장소, 분실자, 연락처</p><p class="" dir="auto" id="116a3309-e808-838b-aafd-016ab6434096">setup()은 다음 조건을 반드시 지켜줘.</p><ul class="bulleted-list" dir="auto" id="978a3309-e808-823c-b270-01bc24891ca2"><li style="list-style-type:disc">시트가 없으면 새로 생성</li></ul><ul class="bulleted-list" dir="auto" id="7c2a3309-e808-82c5-ac63-81e93aea35f1"><li style="list-style-type:disc">시트가 이미 있으면 삭제하거나 덮어쓰지 않음</li></ul><ul class="bulleted-list" dir="auto" id="323a3309-e808-83ea-a167-0191f9102874"><li style="list-style-type:disc">헤더가 없을 때만 헤더 생성</li></ul><ul class="bulleted-list" dir="auto" id="61ea3309-e808-8393-9339-016c7cafd4a3"><li style="list-style-type:disc">setup()을 여러 번 실행해도 중복 시트나 중복 헤더가 생기지 않음</li></ul><ul class="bulleted-list" dir="auto" id="a38a3309-e808-824d-8c47-0180aaf122a6"><li style="list-style-type:disc">기존 데이터는 절대 삭제하거나 수정하지 않음</li></ul><p class="" dir="auto" id="f59a3309-e808-820c-a73b-01d2e2421ff2">[데이터 처리]</p><ul class="bulleted-list" dir="auto" id="e3da3309-e808-82e6-8b77-01e01d0209da"><li style="list-style-type:disc">열 번호를 A열, B열처럼 코드에 고정하지 말고 1행의 헤더 이름을 읽어서 필요한 열을 자동으로 찾도록 만들어줘.</li></ul><ul class="bulleted-list" dir="auto" id="4daa3309-e808-824b-8d7d-8158d369f703"><li style="list-style-type:disc">나중에 열 순서가 바뀌어도 정상 작동하게 해줘.</li></ul><ul class="bulleted-list" dir="auto" id="706a3309-e808-83ee-99df-81f2d6453241"><li style="list-style-type:disc">등록일시는 서버에서 자동으로 기록해줘.</li></ul><ul class="bulleted-list" dir="auto" id="583a3309-e808-8362-832b-8114b90f3bf1"><li style="list-style-type:disc">필수 입력값이 비어 있으면 등록되지 않도록 검증해줘.</li></ul><ul class="bulleted-list" dir="auto" id="086a3309-e808-827a-8239-01f0cc2a967a"><li style="list-style-type:disc">등록 성공 후 입력창을 초기화하고 목록을 새로고침해줘.</li></ul><ul class="bulleted-list" dir="auto" id="6c3a3309-e808-82ad-b724-81204e81218f"><li style="list-style-type:disc">오류가 발생하면 사용자가 이해할 수 있는 메시지를 화면에 표시해줘.</li></ul><ul class="bulleted-list" dir="auto" id="26da3309-e808-83a6-8173-0184d31d1bed"><li style="list-style-type:disc">스프레드시트의 기존 데이터는 조회와 신규 등록 외에는 수정하지 않도록 해줘.</li></ul><p class="" dir="auto" id="f65a3309-e808-8210-b9b0-017f325a020c">[사진]</p><ul class="bulleted-list" dir="auto" id="433a3309-e808-8220-880b-0157a271ed9d"><li style="list-style-type:disc">습득물 사진은 선택사항으로 만들어줘.</li></ul><ul class="bulleted-list" dir="auto" id="50ba3309-e808-8362-a1c5-0188f4a7ac18"><li style="list-style-type:disc">사진을 선택하면 Google Drive에 저장하고 사진 URL만 스프레드시트에 기록해줘.</li></ul><ul class="bulleted-list" dir="auto" id="f45a3309-e808-82dd-8fbe-016f81f24d37"><li style="list-style-type:disc">사진을 등록하지 않아도 정상적으로 등록되게 해줘.</li></ul><ul class="bulleted-list" dir="auto" id="650a3309-e808-82b6-bcdc-81693240145c"><li style="list-style-type:disc">사진 업로드에서 오류가 발생하더라도 텍스트 등록 기능 전체가 멈추지 않도록 안정적으로 처리해줘.</li></ul><ul class="bulleted-list" dir="auto" id="005a3309-e808-8210-896e-012f1c614eaa"><li style="list-style-type:disc">사진이 있는 게시물은 목록 카드에 사진도 보여줘.</li></ul><p class="" dir="auto" id="fefa3309-e808-8213-b983-81d8cf8d25b1">[화면]<br/>상단에<br/>"학생 분실물 게시판"<br/>제목과 간단한 안내 문구를 넣어줘.</p><p class="" dir="auto" id="0eaa3309-e808-83b9-98f6-819a1eb54064">메뉴는 다음 4개 탭으로 만들어줘.</p><ul class="bulleted-list" dir="auto" id="5e0a3309-e808-834f-b0aa-81218cabb038"><li style="list-style-type:disc">습득물 보기</li></ul><ul class="bulleted-list" dir="auto" id="56da3309-e808-83e5-8650-818c3fcfc797"><li style="list-style-type:disc">분실물 보기</li></ul><ul class="bulleted-list" dir="auto" id="164a3309-e808-823d-a7ab-81cc73858c61"><li style="list-style-type:disc">습득물 등록</li></ul><ul class="bulleted-list" dir="auto" id="ffaa3309-e808-831c-8d21-015c6f73591b"><li style="list-style-type:disc">분실물 등록</li></ul><p class="" dir="auto" id="61aa3309-e808-82fa-81d7-0109929a29ee">습득물 카드에는</p><ul class="bulleted-list" dir="auto" id="bd3a3309-e808-830a-874e-81bc37b2f524"><li style="list-style-type:disc">사진</li></ul><ul class="bulleted-list" dir="auto" id="0bba3309-e808-83fb-a6a3-0193714fbe74"><li style="list-style-type:disc">물건명</li></ul><ul class="bulleted-list" dir="auto" id="b63a3309-e808-826b-8827-018925c0dca1"><li style="list-style-type:disc">특징</li></ul><ul class="bulleted-list" dir="auto" id="1e4a3309-e808-82cc-8a30-010e76cc0bf2"><li style="list-style-type:disc">보관장소</li></ul><ul class="bulleted-list" dir="auto" id="230a3309-e808-82b7-83dc-8137fe10a479"><li style="list-style-type:disc">등록자</li></ul><ul class="bulleted-list" dir="auto" id="657a3309-e808-82a4-9d42-0106598424a8"><li style="list-style-type:disc">연락처</li></ul><ul class="bulleted-list" dir="auto" id="70ca3309-e808-82c3-b625-81afa7912a72"><li style="list-style-type:disc">등록일시</li></ul><p class="" dir="auto" id="caba3309-e808-8299-8deb-0163f3c54e29">를 보여줘.</p><p class="" dir="auto" id="72ea3309-e808-826b-9cc0-81a30811cc80">분실물 카드에는</p><ul class="bulleted-list" dir="auto" id="04aa3309-e808-8309-9e2e-81ee1beb0c3f"><li style="list-style-type:disc">물건명</li></ul><ul class="bulleted-list" dir="auto" id="45ca3309-e808-839d-89eb-01b218e195a0"><li style="list-style-type:disc">특징</li></ul><ul class="bulleted-list" dir="auto" id="f36a3309-e808-82ab-99d1-81cbb3812edf"><li style="list-style-type:disc">분실장소</li></ul><ul class="bulleted-list" dir="auto" id="68ca3309-e808-8202-8b24-01d2cb541e06"><li style="list-style-type:disc">분실자</li></ul><ul class="bulleted-list" dir="auto" id="7b7a3309-e808-8233-ae65-01ef07a5cd87"><li style="list-style-type:disc">연락처</li></ul><ul class="bulleted-list" dir="auto" id="c6ea3309-e808-83a7-b68d-818085a1acc2"><li style="list-style-type:disc">등록일시</li></ul><p class="" dir="auto" id="3c0a3309-e808-8301-b457-813143f83c6d">를 보여줘.</p><p class="" dir="auto" id="168a3309-e808-82ab-b030-010a08a49d02">디자인은 흰색 배경과 파란색 계열을 사용해서 깔끔하게 만들고,<br/>스마트폰에서도 버튼과 입력창이 잘 보이도록 반응형으로 만들어줘.</p><p class="" dir="auto" id="c1ea3309-e808-83a5-bed0-01f91ce3ad33">[중요]</p><ul class="bulleted-list" dir="auto" id="d29a3309-e808-8318-84b0-8131a190ad25"><li style="list-style-type:disc">코드 일부만 보여주지 말고 그대로 복사해서 실행할 수 있는 완성본을 작성해줘.</li></ul><ul class="bulleted-list" dir="auto" id="7b5a3309-e808-824d-977f-8120ffcdf5b7"><li style="list-style-type:disc">함수 이름이나 HTML 요소 이름이 서로 불일치하지 않도록 전체 코드를 검토해줘.</li></ul><ul class="bulleted-list" dir="auto" id="4fca3309-e808-839a-98e6-013db5c56966"><li style="list-style-type:disc">google.script.run 호출 함수와 <a href="http://code.gs/">Code.gs</a> 함수 이름이 정확히 일치하게 해줘.</li></ul><ul class="bulleted-list" dir="auto" id="98aa3309-e808-83f9-a3d2-81e320943b16"><li style="list-style-type:disc">setup() 1회 실행 후 웹앱으로 바로 배포할 수 있게 만들어줘.</li></ul><ul class="bulleted-list" dir="auto" id="19fa3309-e808-82da-aa03-817593eb2acf"><li style="list-style-type:disc">불필요하게 복잡한 구조나 프레임워크는 사용하지 말아줘.</li></ul><p class="" dir="auto" id="8c9a3309-e808-83c8-bd92-01b70d617172">[출력 순서]</p><ol class="numbered-list" dir="auto" id="152a3309-e808-824a-bb22-810335ec39b9" start="1" type="1"><li><a href="http://code.gs/">Code.gs</a> 전체 코드</li></ol><ol class="numbered-list" dir="auto" id="054a3309-e808-8225-a4d4-81ab61081ed7" start="2" type="1"><li>index.html 전체 코드</li></ol><ol class="numbered-list" dir="auto" id="7bfa3309-e808-82c3-8c38-01979c041109" start="3" type="1"><li>setup() 실행 방법</li></ol><ol class="numbered-list" dir="auto" id="c6da3309-e808-83f7-9ff1-01fa79ecc0e9" start="4" type="1"><li>웹 앱 배포 방법</li></ol><p class="" dir="auto" id="ef6a3309-e808-82a2-83ad-8125aaf5680f">설명은 최소화하고 완성된 코드 중심으로 작성해줘.</p></div></aside></div></article><footer class="detail-footer"><a href="index.html">← 포트폴리오로 돌아가기</a></footer></main><div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" aria-label="닫기">×</button><img alt="확대 이미지"></div><script src="assets/site.js"></script></body></html>
